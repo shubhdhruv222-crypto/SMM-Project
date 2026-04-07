@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vogue & Valor | Login</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --gold:#c5a059;
+    --dark:#0e0e0e;
+    --light:#f5f5f5;
+    --card:#151515;
+    --green:#4CAF50;
+    --red:#ff4d4d;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    font-family:'Montserrat',sans-serif;
+    background:linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.7)),
+    url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1600&q=80');
+    background-size:cover;
+    background-position:center;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    color:var(--light);
+}
+
+/* Center Wrapper */
+.page-center{
+    flex:1;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:40px 20px;
+}
+
+/* Card */
+.login-box{
+    background:rgba(0,0,0,.85);
+    padding:50px;
+    width:100%;
+    max-width:420px;
+    border:1px solid rgba(255,255,255,.08);
+    backdrop-filter: blur(8px);
+}
+
+.logo{
+    font-family:'Playfair Display',serif;
+    text-align:center;
+    font-size:2.2rem;
+    letter-spacing:4px;
+    margin-bottom:10px;
+}
+
+.sub{
+    text-align:center;
+    font-size:.75rem;
+    opacity:.7;
+    letter-spacing:2px;
+    margin-bottom:35px;
+}
+
+/* Inputs */
+.input-box{
+    margin-bottom:22px;
+}
+.input-box input{
+    width:100%;
+    padding:12px;
+    background:#111;
+    border:1px solid #333;
+    color:white;
+    outline:none;
+}
+
+/* Button */
+.login-btn{
+    width:100%;
+    padding:12px;
+    background:var(--gold);
+    border:none;
+    cursor:pointer;
+    font-weight:600;
+}
+
+/* Message */
+.msg{
+    display:none;
+    text-align:center;
+    margin-bottom:15px;
+    padding:10px;
+    border-radius:3px;
+    font-size:.8rem;
+}
+.success{
+    background:#0f1a0f;
+    color:var(--green);
+    border:1px solid var(--green);
+}
+.error{
+    background:#1a0f0f;
+    color:var(--red);
+    border:1px solid var(--red);
+}
+
+/* Small Footer Text inside card */
+.footer-text{
+    margin-top:25px;
+    text-align:center;
+    font-size:.75rem;
+}
+.footer-text a{
+    color:var(--gold);
+    text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="page-center">
+
+<div class="login-box">
+
+    <div class="logo">V&V</div>
+    <div class="sub">SECURE LOGIN PORTAL</div>
+
+    <div class="msg error" id="errorMsg">Invalid email or password</div>
+    <div class="msg success" id="successMsg">Login successful! Redirecting...</div>
+
+    <form onsubmit="login(event)">
+
+        <div class="input-box">
+            <input type="email" id="email" placeholder="Email Address" required>
+        </div>
+
+        <div class="input-box">
+            <input type="password" id="password" placeholder="Password" required>
+        </div>
+
+        <button class="login-btn">Login</button>
+
+    </form>
+
+    <div class="footer-text">
+        New user? <a href="signup.html">Create Account</a>
+    </div>
+
+</div>
+</div>
+
+<script>
+function login(e){
+    e.preventDefault();
+
+    let email = document.getElementById("email").value.trim();
+    let pass  = document.getElementById("password").value.trim();
+
+    let users = JSON.parse(localStorage.getItem("vv_users")) || [];
+
+    let found = users.find(u => u.email === email && u.password === pass);
+
+    if(found){
+        localStorage.setItem("vv_user", email);
+        document.getElementById("successMsg").style.display = "block";
+        document.getElementById("errorMsg").style.display = "none";
+
+        setTimeout(()=>{
+            window.location.href = "home.html";
+        },1500);
+    }
+    else{
+        document.getElementById("errorMsg").style.display = "block";
+        document.getElementById("successMsg").style.display = "none";
+    }
+}
+</script>
+
+<!-- FOOTER (UNCHANGED) -->
+<footer style="background:black;padding:60px 10%;color:white;">
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:40px;">
+
+    <div>
+        <h3 style="font-family:'Playfair Display',serif;margin-bottom:15px;">About V&V</h3>
+        <p><a href="about.html" style="color:#bbb;text-decoration:none;">About Us</a></p>
+        <p><a href="blog.html" style="color:#bbb;text-decoration:none;">Blog</a></p>
+        <p><a href="affiliate.html" style="color:#bbb;text-decoration:none;">Affiliate Program</a></p>
+        <p><a href="email.html" style="color:#bbb;text-decoration:none;">Contact</a></p>
+    </div>
+
+    <div>
+        <h3 style="font-family:'Playfair Display',serif;margin-bottom:15px;">Shopping</h3>
+        <p><a href="shop.html" style="color:#bbb;text-decoration:none;">Shop</a></p>
+        <p><a href="cart.html" style="color:#bbb;text-decoration:none;">Cart</a></p>
+        <p><a href="checkout.html" style="color:#bbb;text-decoration:none;">Checkout</a></p>
+        <p><a href="track.html" style="color:#bbb;text-decoration:none;">Track Order</a></p>
+    </div>
+
+    <div>
+        <h3 style="font-family:'Playfair Display',serif;margin-bottom:15px;">Customer Service</h3>
+        <p><a href="login.html" style="color:#bbb;text-decoration:none;">Login</a></p>
+        <p><a href="signup.html" style="color:#bbb;text-decoration:none;">Sign Up</a></p>
+        <p><a href="faq.html" style="color:#bbb;text-decoration:none;">FAQ</a></p>
+        <p><a href="refund.html" style="color:#bbb;text-decoration:none;">Refund Policy</a></p>
+    </div>
+
+    <div>
+        <h3 style="font-family:'Playfair Display',serif;margin-bottom:15px;">Join Our Newsletter</h3>
+        <p style="color:#bbb;font-size:14px;margin-bottom:15px;">
+            Subscribe to receive updates on new arrivals and exclusive offers.
+        </p>
+
+        <input type="email" id="newsletterEmail"
+        placeholder="Enter Email Address"
+        style="width:100%;padding:10px;background:#151515;border:1px solid #333;color:white;margin-bottom:10px;">
+
+        <button onclick="subscribeNewsletter()"
+        style="width:100%;padding:10px;background:#c5a059;border:none;cursor:pointer;">
+            Subscribe
+        </button>
+
+        <p style="color:#777;font-size:12px;margin-top:10px;">
+            By subscribing, you agree to receive marketing emails and accept our policies.
+        </p>
+    </div>
+
+</div>
+
+<hr style="margin:40px 0;border:0;border-top:1px solid #222;">
+
+<div style="text-align:center;color:#777;font-size:13px;">
+    © 2026 Vogue & Valor. All Rights Reserved.
+</div>
+
+</footer>
+
+<script>
+function subscribeNewsletter(){
+
+    let email = document.getElementById("newsletterEmail").value;
+
+    if(email === ""){
+        alert("Please enter your email.");
+        return;
+    }
+
+    let list = JSON.parse(localStorage.getItem("vv_newsletter")) || [];
+
+    list.push(email);
+
+    localStorage.setItem("vv_newsletter", JSON.stringify(list));
+
+    alert("Thank you for subscribing!");
+
+    document.getElementById("newsletterEmail").value = "";
+}
+</script>
+
+</body>
+</html>

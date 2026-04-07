@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vogue & Valor | Order Tracking</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --gold:#c5a059;
+    --dark:#0e0e0e;
+    --light:#f5f5f5;
+    --card:#151515;
+    --green:#4CAF50;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    font-family:'Montserrat',sans-serif;
+    background:linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,.75)),
+    url('https://images.unsplash.com/photo-1586528116493-58c3c9b2d9d2?auto=format&fit=crop&w=1600&q=80');
+    background-size:cover;
+    background-position:center;
+    color:var(--light);
+}
+
+/* Navbar */
+nav{
+    position:fixed;
+    width:100%;
+    top:0;
+    padding:15px 8%;
+    background:rgba(0,0,0,.9);
+    display:flex;
+    justify-content:space-between;
+    z-index:999;
+}
+nav ul{
+    display:flex;
+    list-style:none;
+}
+nav ul li{
+    margin-left:25px;
+}
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    font-size:.75rem;
+}
+
+/* Layout */
+.main{
+    padding:140px 10% 80px;
+    text-align:center;
+}
+
+/* Card */
+.track-box{
+    background:rgba(0,0,0,.85);
+    padding:45px;
+    max-width:900px;
+    margin:auto;
+    border:1px solid rgba(255,255,255,.08);
+    backdrop-filter: blur(10px);
+}
+
+.track-box h1{
+    font-family:'Playfair Display',serif;
+    margin-bottom:15px;
+}
+
+/* Input */
+.track-input{
+    margin:25px 0 40px;
+}
+.track-input input{
+    padding:12px;
+    width:300px;
+    background:#111;
+    border:1px solid var(--gold);
+    color:white;
+    outline:none;
+}
+.track-input button{
+    padding:12px 30px;
+    border:none;
+    background:var(--gold);
+    cursor:pointer;
+    margin-left:10px;
+}
+
+/* Timeline */
+.timeline{
+    display:flex;
+    justify-content:space-between;
+    position:relative;
+    margin-top:50px;
+}
+.timeline::before{
+    content:'';
+    position:absolute;
+    top:50%;
+    left:0;
+    width:100%;
+    height:3px;
+    background:#333;
+    z-index:0;
+}
+.step{
+    position:relative;
+    z-index:2;
+    text-align:center;
+    width:20%;
+}
+.circle{
+    width:35px;
+    height:35px;
+    background:#333;
+    border-radius:50%;
+    margin:auto;
+    line-height:35px;
+    font-weight:600;
+}
+.step.active .circle{
+    background:var(--green);
+    color:black;
+}
+.step p{
+    font-size:.7rem;
+    margin-top:8px;
+    letter-spacing:1px;
+}
+
+/* Order Info */
+.info{
+    margin-top:40px;
+    display:none;
+}
+.info p{
+    margin:5px 0;
+    font-size:.85rem;
+    color:#ccc;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">V&V</div>
+    <ul>
+        <li><a href="home.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="email.html">Contact</a></li>
+        <li><a href="affiliate.html">Affiliate</a></li>
+        <li><a href="cart.html">Cart</a></li>
+        <li><a href="login.html">Login</a></li>
+    </ul>
+</nav>
+
+<div class="main">
+
+    <div class="track-box">
+
+        <h1>Track Your Order</h1>
+        <p>Enter your order ID to view real-time delivery status</p>
+
+        <div class="track-input">
+            <input type="text" id="orderId" placeholder="Enter Order ID (eg: VV2026)">
+            <button onclick="trackOrder()">Track</button>
+        </div>
+
+        <div class="timeline">
+            <div class="step" id="s1">
+                <div class="circle">1</div>
+                <p>Order Placed</p>
+            </div>
+            <div class="step" id="s2">
+                <div class="circle">2</div>
+                <p>Processing</p>
+            </div>
+            <div class="step" id="s3">
+                <div class="circle">3</div>
+                <p>Shipped</p>
+            </div>
+            <div class="step" id="s4">
+                <div class="circle">4</div>
+                <p>Out for Delivery</p>
+            </div>
+            <div class="step" id="s5">
+                <div class="circle">5</div>
+                <p>Delivered</p>
+            </div>
+        </div>
+
+        <div class="info" id="infoBox">
+            <p><strong>Order ID:</strong> <span id="oid"></span></p>
+            <p><strong>Expected Delivery:</strong> <span id="delivery"></span></p>
+            <p><strong>Courier Partner:</strong> VV Express Logistics</p>
+        </div>
+
+    </div>
+
+</div>
+<footer style="background:black;padding:60px 10%;color:white;">
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:40px;">
+
+    <!-- ABOUT -->
+    <div>
+        <h3 style="font-family:'Playfair Display',serif;margin-bottom:15px;">About V&V</h3>
+        <p><a href="about.html" style="color:#bbb;text-decoration:none;">About Us</a></p>
+        <p><a href="blog.html" style="color:#bbb;text-decoration:none;">Blog</a></p>
+        <p><a href="affiliate.html" style="color:#bbb;text-decoration:none;">Affiliate Program</a></p>
+        <p><a href="email.html" style="color:#bbb;text-decoration:none;">Contact</a></p>
+    </div>
+
+    <!-- SHOP -->
+    <div>
+        <h3 style="font-family:'Playfair Display',serif;margin-bottom:15px;">Shopping</h3>
+        <p><a href="shop.html" style="color:#bbb;text-decoration:none;">Shop</a></p>
+        <p><a href="cart.html" style="color:#bbb;text-decoration:none;">Cart</a></p>
+        <p><a href="checkout.html" style="color:#bbb;text-decoration:none;">Checkout</a></p>
+        <p><a href="track.html" style="color:#bbb;text-decoration:none;">Track Order</a></p>
+    </div>
+
+    <!-- SUPPORT -->
+    <div>
+        <h3 style="font-family:'Playfair Display',serif;margin-bottom:15px;">Customer Service</h3>
+        <p><a href="login.html" style="color:#bbb;text-decoration:none;">Login</a></p>
+        <p><a href="signup.html" style="color:#bbb;text-decoration:none;">Sign Up</a></p>
+        <p><a href="faq.html" style="color:#bbb;text-decoration:none;">FAQ</a></p>
+        <p><a href="refund.html" style="color:#bbb;text-decoration:none;">Refund Policy</a></p>
+    </div>
+
+    <!-- NEWSLETTER -->
+    <div>
+        <h3 style="font-family:'Playfair Display',serif;margin-bottom:15px;">Join Our Newsletter</h3>
+        <p style="color:#bbb;font-size:14px;margin-bottom:15px;">
+            Subscribe to receive updates on new arrivals and exclusive offers.
+        </p>
+
+       <input type="email" id="newsletterEmail"
+placeholder="Enter Email Address"
+style="width:100%;padding:10px;background:#151515;border:1px solid #333;color:white;margin-bottom:10px;">
+
+<button onclick="subscribeNewsletter()"
+style="width:100%;padding:10px;background:#c5a059;border:none;cursor:pointer;">
+    Subscribe
+</button>
+
+
+        <p style="color:#777;font-size:12px;margin-top:10px;">
+            By subscribing, you agree to receive marketing emails and accept our policies.
+        </p>
+    </div>
+
+</div>
+
+<hr style="margin:40px 0;border:0;border-top:1px solid #222;">
+
+<div style="text-align:center;color:#777;font-size:13px;">
+    © 2026 Vogue & Valor. All Rights Reserved.
+</div>
+
+</footer>
+
+<script>
+function trackOrder(){
+
+    let id=document.getElementById("orderId").value.trim();
+
+    if(id===""){
+        alert("Please enter Order ID");
+        return;
+    }
+
+    document.getElementById("infoBox").style.display="block";
+    document.getElementById("oid").innerText=id;
+    document.getElementById("delivery").innerText="Within 2-3 business days";
+
+    let steps=document.querySelectorAll(".step");
+    steps.forEach(s=>s.classList.remove("active"));
+
+    let status=Math.floor(Math.random()*5)+1;
+
+    for(let i=1;i<=status;i++){
+        document.getElementById("s"+i).classList.add("active");
+    }
+}
+
+
+function subscribeNewsletter(){
+
+    let email = document.getElementById("newsletterEmail").value;
+
+    if(email === ""){
+        alert("Please enter your email.");
+        return;
+    }
+
+    let list = JSON.parse(localStorage.getItem("vv_newsletter")) || [];
+
+    list.push(email);
+
+    localStorage.setItem("vv_newsletter", JSON.stringify(list));
+
+    alert("Thank you for subscribing!");
+
+    document.getElementById("newsletterEmail").value = "";
+}
+
+
+</script>
+
+</body>
+</html>

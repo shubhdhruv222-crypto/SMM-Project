@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>FAQ | Vogue & Valor</title>
+<style>
+body{background:#0e0e0e;color:white;font-family:Montserrat;padding:80px 12%;}
+h1{font-family:'Playfair Display',serif;}
+.box{background:#151515;padding:25px;margin-top:20px;border-left:4px solid #c5a059;}
+</style>
+</head>
+<body>
+
+<h1>Frequently Asked Questions</h1>
+
+<div class="box">
+<h3>How long does delivery take?</h3>
+<p>Orders are delivered within 5–7 business days across India.</p>
+</div>
+
+<div class="box">
+<h3>What payment methods do you accept?</h3>
+<p>We accept UPI, Debit/Credit Cards, Net Banking, and COD (if available).</p>
+</div>
+
+<div class="box">
+<h3>Can I return or exchange a product?</h3>
+<p>Yes, products can be returned within 7 days of delivery if unused and in original condition.</p>
+</div>
+
+<div class="box">
+<h3>How can I track my order?</h3>
+<p>You can track your order using the Track Order page.</p>
+</div>
+<footer style="background:black;padding:60px 10%;color:white;">
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:40px;">
+
+    <!-- ABOUT -->
+    <div>
+        <h3 style="font-family:'Playfair Display',serif;margin-bottom:15px;">About V&V</h3>
+        <p><a href="about.html" style="color:#bbb;text-decoration:none;">About Us</a></p>
+        <p><a href="blog.html" style="color:#bbb;text-decoration:none;">Blog</a></p>
+        <p><a href="affiliate.html" style="color:#bbb;text-decoration:none;">Affiliate Program</a></p>
+        <p><a href="email.html" style="color:#bbb;text-decoration:none;">Contact</a></p>
+    </div>
+
+    <!-- SHOP -->
+    <div>
+        <h3 style="font-family:'Playfair Display',serif;margin-bottom:15px;">Shopping</h3>
+        <p><a href="shop.html" style="color:#bbb;text-decoration:none;">Shop</a></p>
+        <p><a href="cart.html" style="color:#bbb;text-decoration:none;">Cart</a></p>
+        <p><a href="checkout.html" style="color:#bbb;text-decoration:none;">Checkout</a></p>
+        <p><a href="track.html" style="color:#bbb;text-decoration:none;">Track Order</a></p>
+    </div>
+
+    <!-- SUPPORT -->
+    <div>
+        <h3 style="font-family:'Playfair Display',serif;margin-bottom:15px;">Customer Service</h3>
+        <p><a href="login.html" style="color:#bbb;text-decoration:none;">Login</a></p>
+        <p><a href="signup.html" style="color:#bbb;text-decoration:none;">Sign Up</a></p>
+        <p><a href="faq.html" style="color:#bbb;text-decoration:none;">FAQ</a></p>
+        <p><a href="refund.html" style="color:#bbb;text-decoration:none;">Refund Policy</a></p>
+    </div>
+
+    <!-- NEWSLETTER -->
+    <div>
+        <h3 style="font-family:'Playfair Display',serif;margin-bottom:15px;">Join Our Newsletter</h3>
+        <p style="color:#bbb;font-size:14px;margin-bottom:15px;">
+            Subscribe to receive updates on new arrivals and exclusive offers.
+        </p>
+
+      <input type="email" id="newsletterEmail"
+placeholder="Enter Email Address"
+style="width:100%;padding:10px;background:#151515;border:1px solid #333;color:white;margin-bottom:10px;">
+
+<button onclick="subscribeNewsletter()"
+style="width:100%;padding:10px;background:#c5a059;border:none;cursor:pointer;">
+    Subscribe
+</button>
+
+
+        <p style="color:#777;font-size:12px;margin-top:10px;">
+            By subscribing, you agree to receive marketing emails and accept our policies.
+        </p>
+    </div>
+
+</div>
+
+<hr style="margin:40px 0;border:0;border-top:1px solid #222;">
+
+<div style="text-align:center;color:#777;font-size:13px;">
+    © 2026 Vogue & Valor. All Rights Reserved.
+</div>
+
+</footer>
+
+</body>
+</html>
+<script>
+function subscribeNewsletter(){
+
+    let email = document.getElementById("newsletterEmail").value;
+
+    if(email === ""){
+        alert("Please enter your email.");
+        return;
+    }
+
+    let list = JSON.parse(localStorage.getItem("vv_newsletter")) || [];
+
+    list.push(email);
+
+    localStorage.setItem("vv_newsletter", JSON.stringify(list));
+
+    alert("Thank you for subscribing!");
+
+    document.getElementById("newsletterEmail").value = "";
+}
+</script>

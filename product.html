@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vogue & Valor | Product Experience</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --gold:#c5a059;
+    --dark:#0e0e0e;
+    --light:#f5f5f5;
+    --card:#151515;
+    --green:#4CAF50;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    background:var(--dark);
+    color:var(--light);
+    font-family:'Montserrat',sans-serif;
+}
+
+/* NAVBAR */
+nav{
+    background:black;
+    padding:15px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    z-index:999;
+}
+.logo{
+    font-family:'Playfair Display',serif;
+    font-size:1.6rem;
+    letter-spacing:3px;
+}
+nav ul{
+    list-style:none;
+    display:flex;
+}
+nav ul li{
+    margin-left:25px;
+}
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    font-size:.75rem;
+    letter-spacing:2px;
+    transition:.3s;
+}
+nav ul li a:hover{
+    color:var(--gold);
+}
+
+/* MAIN */
+.main{
+    padding:90px 10%;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(360px,1fr));
+    gap:70px;
+}
+
+/* GALLERY */
+.gallery img{
+    width:100%;
+    height:520px;
+    object-fit:cover;
+    border:1px solid #222;
+}
+.thumbs{
+    display:flex;
+    gap:15px;
+    margin-top:15px;
+}
+.thumbs img{
+    width:90px;
+    height:90px;
+    object-fit:cover;
+    border:2px solid transparent;
+    cursor:pointer;
+    transition:.3s;
+}
+.thumbs img:hover{
+    border-color:var(--gold);
+}
+
+/* DETAILS */
+.details h1{
+    font-family:'Playfair Display',serif;
+    font-size:2.8rem;
+}
+.price{
+    color:var(--gold);
+    font-size:1.6rem;
+    margin:10px 0 15px;
+}
+.desc{
+    line-height:1.9;
+    color:#bbb;
+    margin-bottom:25px;
+}
+
+/* OPTIONS */
+.option-group{
+    margin-bottom:25px;
+}
+.option-group span{
+    display:block;
+    margin-bottom:10px;
+    font-size:.75rem;
+    letter-spacing:2px;
+}
+.sizes button,.colors button{
+    padding:8px 16px;
+    margin:5px;
+    background:none;
+    border:1px solid var(--gold);
+    color:var(--gold);
+    cursor:pointer;
+    transition:.3s;
+}
+.sizes button.active,.colors button.active{
+    background:var(--gold);
+    color:black;
+}
+
+/* QTY */
+.qty{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    margin:25px 0;
+}
+.qty button{
+    padding:6px 14px;
+    background:var(--gold);
+    border:none;
+    cursor:pointer;
+}
+.qty span{
+    font-size:1.1rem;
+}
+
+/* CART BUTTON */
+.cart-btn{
+    padding:14px 45px;
+    border:none;
+    background:var(--gold);
+    cursor:pointer;
+    font-size:.75rem;
+    letter-spacing:2px;
+}
+
+/* TABS */
+.tabs{
+    padding:80px 10%;
+}
+.tab-buttons{
+    display:flex;
+    gap:25px;
+    border-bottom:1px solid #333;
+    margin-bottom:25px;
+}
+.tab-buttons button{
+    background:none;
+    border:none;
+    color:white;
+    cursor:pointer;
+    padding-bottom:10px;
+    letter-spacing:2px;
+    font-size:.7rem;
+}
+.tab-buttons button.active{
+    border-bottom:2px solid var(--gold);
+    color:var(--gold);
+}
+.tab-content{
+    display:none;
+    line-height:1.9;
+    color:#bbb;
+}
+.tab-content.active{
+    display:block;
+}
+
+/* RELATED */
+.related{
+    padding:80px 10%;
+}
+.related-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:30px;
+}
+.related-item{
+    background:var(--card);
+    padding:20px;
+    text-align:center;
+    transition:.3s;
+}
+.related-item:hover{
+    transform:translateY(-8px);
+    border:1px solid var(--gold);
+}
+.related-item img{
+    width:100%;
+    height:300px;
+    object-fit:cover;
+    margin-bottom:12px;
+}
+
+/* TOAST */
+.toast{
+    position:fixed;
+    bottom:30px;
+    right:30px;
+    background:var(--green);
+    color:black;
+    padding:12px 22px;
+    border-radius:4px;
+    font-size:13px;
+    z-index:9999;
+    animation:fade .3s;
+}
+
+@keyframes fade{
+    from{opacity:0;transform:translateY(10px);}
+    to{opacity:1;transform:translateY(0);}
+}
+
+/* TABS */
+.tabs{
+    padding:80px 10%;
+}
+.tab-buttons{
+    display:flex;
+    gap:30px;
+    border-bottom:1px solid #333;
+    margin-bottom:25px;
+}
+.tab-btn{
+    background:none;
+    border:none;
+    color:white;
+    cursor:pointer;
+    padding-bottom:10px;
+    letter-spacing:2px;
+    font-size:.7rem;
+}
+.tab-btn.active{
+    border-bottom:2px solid var(--gold);
+    color:var(--gold);
+}
+.tab-content{
+    display:none;
+    line-height:1.9;
+    color:#bbb;
+}
+.tab-content.active{
+    display:block;
+}
+
+/* SPEC */
+.spec-list{
+    list-style:none;
+}
+.spec-list li{
+    margin-bottom:10px;
+}
+
+/* REVIEWS */
+.review-box{
+    display:grid;
+    gap:20px;
+}
+.review{
+    background:#151515;
+    padding:20px;
+    border-left:4px solid var(--gold);
+}
+.review small{
+    color:#aaa;
+}
+.related-btn{
+    margin-top:12px;
+    display:inline-block;
+    font-size:.65rem;
+    letter-spacing:2px;
+}
+.btn{
+    padding:10px 22px;
+    border:1px solid var(--gold);
+    background:none;
+    color:var(--gold);
+    cursor:pointer;
+    letter-spacing:2px;
+    font-size:.65rem;
+    transition:.3s;
+    text-decoration:none;
+}
+
+.btn:hover{
+    background:var(--gold);
+    color:black;
+}
+
+
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">V&V</div>
+    <ul>
+       <li><a href="home.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="email.html">Contact</a></li>
+        <li><a href="affiliate.html">Affiliate</a></li>
+        <li><a href="cart.html">Cart</a></li>
+        <li><a href="login.html">Login</a></li>
+    </ul>
+</nav>
+
+<div class="main">
+
+    <!-- GALLERY -->
+    <div class="gallery">
+        <img id="mainImg" src="img/products/black-tee-1.jpg">
+
+        <div class="thumbs">
+    <img src="img/products/black-tee-1.jpg" onclick="changeImg(this)">
+    <img src="img/products/black-tee-2.jpg" onclick="changeImg(this)">
+    <img src="img/products/black-tee-3.jpg" onclick="changeImg(this)">
+</div>
+
+    </div>
+
+    <!-- DETAILS -->
+    <div class="details">
+        <h1>Black Round-Neck Tee</h1>
+        <div class="price">₹1,499</div>
+        <div class="desc">
+    Crafted from heavyweight cotton, this black round-neck tee offers a clean silhouette,
+    comfortable fit, and durability for everyday minimalist wear.
+</div>
+
+
+        <div class="option-group sizes">
+            <span>Select Size</span>
+            <button onclick="selectSize(this)">S</button>
+            <button onclick="selectSize(this)">M</button>
+            <button onclick="selectSize(this)">L</button>
+            <button onclick="selectSize(this)">XL</button>
+        </div>
+
+       <div class="option-group colors">
+            <span>Color</span>
+            <button class="active" onclick="selectColor(this)">Default</button>
+        </div>
+
+
+
+        <div class="qty">
+            <button onclick="qty--,updateQty()">-</button>
+            <span id="qty">1</span>
+            <button onclick="qty++,updateQty()">+</button>
+        </div>
+
+        <button class="cart-btn" onclick="addCart()">Add To Cart</button>
+    </div>
+
+</div>
+
+<!-- PRODUCT INFO TABS -->
+<div class="tabs">
+    <div class="tab-buttons">
+        <button class="tab-btn active" onclick="showTab(0)">Description</button>
+        <button class="tab-btn" onclick="showTab(1)">Specifications</button>
+        <button class="tab-btn" onclick="showTab(2)">Reviews</button>
+    </div>
+
+    <div class="tab-content active">
+        <p id="descText">
+    Designed for everyday wear, this black round-neck tee is crafted from heavyweight cotton
+    to ensure comfort, durability, and a clean minimalist look suitable for daily styling.
+</p>
+
+    </div>
+
+    <div class="tab-content">
+        <ul class="spec-list">
+    <li><b>Fabric:</b> Heavyweight Cotton</li>
+    <li><b>Fit:</b> Regular–Slim</li>
+    <li><b>Neck:</b> Round Neck</li>
+    <li><b>Color:</b> Black</li>
+    <li><b>Care:</b> Machine Wash Cold</li>
+    <li><b>Ideal For:</b> Everyday Wear</li>
+</ul>
+
+    </div>
+
+    <div class="tab-content">
+        <div class="review-box">
+            <div class="review">
+                ⭐⭐⭐⭐⭐ <br>
+                Exceptional quality, premium feel and outstanding craftsmanship. <br>
+                <small>— Alex Morgan</small>
+            </div>
+
+            <div class="review">
+                ⭐⭐⭐⭐ <br>
+                Very elegant design, fits perfectly and feels luxury. <br>
+                <small>— Sophia Carter</small>
+            </div>
+
+            <div class="review">
+                ⭐⭐⭐⭐⭐ <br>
+                Best fashion product I have purchased online. <br>
+                <small>— Daniel Rossi</small>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- RELATED PRODUCTS -->
+<div class="related">
+    <h2 style="text-align:center;margin-bottom:40px;font-family:'Playfair Display',serif;">
+        You May Also Like
+    </h2>
+
+    <div class="related-grid" id="relatedGrid">
+        <!-- JS will load related products -->
+    </div>
+</div>
+
+<footer style="background:black;padding:60px 10%;color:white;">
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:40px;">
+
+    <!-- ABOUT -->
+    <div>
+        <h3 style="font-family:'Playfair Display',serif;margin-bottom:15px;">About V&V</h3>
+        <p><a href="about.html" style="color:#bbb;text-decoration:none;">About Us</a></p>
+        <p><a href="blog.html" style="color:#bbb;text-decoration:none;">Blog</a></p>
+        <p><a href="affiliate.html" style="color:#bbb;text-decoration:none;">Affiliate Program</a></p>
+        <p><a href="email.html" style="color:#bbb;text-decoration:none;">Contact</a></p>
+    </div>
+
+    <!-- SHOP -->
+    <div>
+        <h3 style="font-family:'Playfair Display',serif;margin-bottom:15px;">Shopping</h3>
+        <p><a href="shop.html" style="color:#bbb;text-decoration:none;">Shop</a></p>
+        <p><a href="cart.html" style="color:#bbb;text-decoration:none;">Cart</a></p>
+        <p><a href="checkout.html" style="color:#bbb;text-decoration:none;">Checkout</a></p>
+        <p><a href="track.html" style="color:#bbb;text-decoration:none;">Track Order</a></p>
+    </div>
+
+    <!-- SUPPORT -->
+    <div>
+        <h3 style="font-family:'Playfair Display',serif;margin-bottom:15px;">Customer Service</h3>
+        <p><a href="login.html" style="color:#bbb;text-decoration:none;">Login</a></p>
+        <p><a href="signup.html" style="color:#bbb;text-decoration:none;">Sign Up</a></p>
+        <p><a href="faq.html" style="color:#bbb;text-decoration:none;">FAQ</a></p>
+        <p><a href="refund.html" style="color:#bbb;text-decoration:none;">Refund Policy</a></p>
+    </div>
+
+    <!-- NEWSLETTER -->
+    <div>
+        <h3 style="font-family:'Playfair Display',serif;margin-bottom:15px;">Join Our Newsletter</h3>
+        <p style="color:#bbb;font-size:14px;margin-bottom:15px;">
+            Subscribe to receive updates on new arrivals and exclusive offers.
+        </p>
+
+       <input type="email" id="newsletterEmail"
+placeholder="Enter Email Address"
+style="width:100%;padding:10px;background:#151515;border:1px solid #333;color:white;margin-bottom:10px;">
+
+<button onclick="subscribeNewsletter()"
+style="width:100%;padding:10px;background:#c5a059;border:none;cursor:pointer;">
+    Subscribe
+</button>
+
+
+        <p style="color:#777;font-size:12px;margin-top:10px;">
+            By subscribing, you agree to receive marketing emails and accept our policies.
+        </p>
+    </div>
+
+</div>
+
+<hr style="margin:40px 0;border:0;border-top:1px solid #222;">
+
+<div style="text-align:center;color:#777;font-size:13px;">
+    © 2026 Vogue & Valor. All Rights Reserved.
+</div>
+
+</footer>
+
+<script>
+/* ================== PRODUCT DATABASE ================== */
+let products = {
+    1:{
+        id:101,
+        name:"Black Round-Neck Tee",
+price:1499,
+imgs:[
+    "img/products/black-tee-1.jpg",
+    "img/products/black-tee-2.jpg",
+    "img/products/black-tee-3.jpg"
+],
+desc:"A minimalist black round-neck tee crafted from heavyweight cotton, designed to hold its shape and elevate everyday outfits."
+
+    },
+    2:{
+        id:102,
+        name:"Olive Minimal Polo Tee",
+        price:1899,
+        imgs:[
+            "img/products/olive-polo-1.jpg",
+            "img/products/olive-polo-2.jpg",
+            "img/products/olive-polo-3.jpg"
+        ],
+        desc:"A clean, logo-free olive polo tee with a hidden button placket for refined everyday styling."
+    },
+    3:{
+    id:103,
+    name:"Beige Tailored Chinos",
+    price:2499,
+    imgs:[
+        "img/products/beige-chino-1.jpg",
+        "img/products/beige-chino-2.jpg",
+        "img/products/beige-chino-3.jpg"
+    ],
+    desc:"Minimalist beige chinos crafted with a tailored fit, offering comfort and versatility for everyday and smart-casual wear."
+    },
+    4:{
+    id:104,
+    name:"Black Slim-Fit Jeans",
+    price:2799,
+    imgs:[
+        "img/products/black-jeans-1.jpg",
+        "img/products/black-jeans-2.jpg",
+        "img/products/black-jeans-3.jpg"
+    ],
+    desc:"Clean, stay-black slim-fit jeans designed for a sharp minimalist look. Built for durability, comfort, and everyday versatility."
+    },
+        5:{
+        id:105,
+        name:"White Classic Polo",
+        price:1999,
+        imgs:[
+            "img/products/white-polo-1.jpg",
+            "img/products/white-polo-2.jpg",
+            "img/products/white-polo-3.jpg",
+            "img/products/white-polo-4.jpg"
+        ],
+        desc:"A premium textured white polo crafted from breathable cotton. Designed for refined everyday wear with a sharp minimalist finish."
+    },
+        6:{
+        id:106,
+        name:"Classic Blue Straight Jeans",
+        price:2999,
+        imgs:[
+            "img/products/blue-jeans-1.jpg",
+            "img/products/blue-jeans-2.jpg",
+            "img/products/blue-jeans-3.jpg"
+        ],
+        desc:"Premium straight-fit blue jeans crafted from durable denim. Designed with a relaxed silhouette and timeless wash for versatile everyday styling."
+    }
+
+
+
+};
+
+/* ================== URL PRODUCT LOADER ================== */
+let urlParams = new URLSearchParams(window.location.search);
+let pid = urlParams.get("id") || 1;
+let p = products[pid] || products[1];   // Safe fallback
+
+document.querySelector(".details h1").innerText = p.name;
+document.querySelector(".price").innerText = "$" + p.price;
+document.querySelector(".desc").innerText = p.desc;
+document.getElementById("descText").innerText = p.desc;
+
+/* Main image */
+document.getElementById("mainImg").src = p.imgs[0];
+
+/* Load thumbnails */
+let thumbsBox = document.querySelector(".thumbs");
+thumbsBox.innerHTML = "";
+p.imgs.forEach(img=>{
+    let t = document.createElement("img");
+    t.src = img;
+    t.onclick = () => changeImg(t);
+    thumbsBox.appendChild(t);
+});
+
+/* ================== PRODUCT OPTIONS ================== */
+let qty = 1;
+let selectedSize = "M";
+let selectedColor = "Default";   // 🔥 ADD THIS LINE
+
+
+/* ================== IMAGE SWITCH ================== */
+function changeImg(img){
+    document.getElementById("mainImg").src = img.src;
+}
+
+/* ================== SIZE SELECTION ================== */
+function selectSize(btn){
+    document.querySelectorAll(".sizes button").forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+    selectedSize = btn.innerText;
+}
+
+/* ================== COLOR SELECTION ================== */
+function selectColor(btn){
+    document.querySelectorAll(".colors button").forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+    selectedColor = btn.innerText;
+}
+
+/* ================== QUANTITY CONTROL ================== */
+function updateQty(){
+    if(qty < 1) qty = 1;
+    document.getElementById("qty").innerText = qty;
+}
+
+/* ================== LOGIN CHECK ================== */
+function checkLogin(){
+    return localStorage.getItem("vv_user");
+}
+
+/* ================== TOAST UI ================== */
+function showToast(msg){
+    let t = document.createElement("div");
+    t.className = "toast";
+    t.innerText = msg;
+    document.body.appendChild(t);
+    setTimeout(()=>t.remove(),2000);
+}
+
+/* ================== ADD TO CART ================== */
+function addCart(){
+
+    if(!checkLogin()){
+        window.location.href="login.html";
+        return;
+    }
+
+    let cart = JSON.parse(localStorage.getItem("vv_cart")) || [];
+
+    let found = cart.find(x => 
+        x.id === p.id && 
+        x.size === selectedSize && 
+        x.color === selectedColor
+    );
+
+    if(found){
+        found.qty += qty;
+    } else {
+        cart.push({
+            id:p.id,
+            name:p.name,
+            price:p.price,
+            img:p.imgs[0],
+            size:selectedSize,
+            color:selectedColor,
+            qty:qty
+        });
+    }
+
+    localStorage.setItem("vv_cart", JSON.stringify(cart));
+    showToast("Product added to cart");
+}
+
+/* ================== TAB ENGINE (FIXED) ================== */
+function showTab(index){
+
+    let buttons = document.querySelectorAll(".tab-btn");
+    let contents = document.querySelectorAll(".tab-content");
+
+    buttons.forEach(btn => btn.classList.remove("active"));
+    contents.forEach(box => box.classList.remove("active"));
+
+    buttons[index].classList.add("active");
+    contents[index].classList.add("active");
+}
+
+/* ================== RELATED PRODUCTS ================== */
+let relatedGrid = document.getElementById("relatedGrid");
+
+Object.keys(products).forEach(key => {
+    let item = products[key];
+
+    // Skip current product
+    if(item.id === p.id) return;
+
+    let card = document.createElement("div");
+    card.className = "related-item";
+
+    card.innerHTML = `
+        <img src="${item.imgs[0]}">
+        <h4>${item.name}</h4>
+        <div class="price">₹${item.price}</div>
+        <a href="product.html?id=${key}" class="btn related-btn">
+    View Product
+</a>
+
+    `;
+
+    relatedGrid.appendChild(card);
+});
+
+
+
+function subscribeNewsletter(){
+
+    let email = document.getElementById("newsletterEmail").value;
+
+    if(email === ""){
+        alert("Please enter your email.");
+        return;
+    }
+
+    let list = JSON.parse(localStorage.getItem("vv_newsletter")) || [];
+
+    list.push(email);
+
+    localStorage.setItem("vv_newsletter", JSON.stringify(list));
+
+    alert("Thank you for subscribing!");
+
+    document.getElementById("newsletterEmail").value = "";
+}
+
+</script>
+
+
+
+
+</body>
+</html>
